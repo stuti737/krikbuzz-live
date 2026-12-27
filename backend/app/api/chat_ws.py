@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from jose import jwt, JWTError
 from sqlalchemy import select
@@ -37,6 +38,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                 algorithms=[settings.ALGORITHM]
             )
             user_id = int(payload["sub"])
+
         except (JWTError, ValueError, TypeError, KeyError):
             await websocket.close(code=1008)
             return
@@ -53,7 +55,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
             # Register authenticated connection.
             chat_manager.active_connections[match_id].append(websocket)
 
-            # Replay messages missed while disconnected.
+            # Replay previously missed messages.
             result = await db.execute(
                 select(ChatMessage)
                 .where(
@@ -73,15 +75,20 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                     "created_at": item.created_at.isoformat()
                 })
 
-            # Receive new messages.
-                while True:
-                    data = await websocket.receive_json()
+            # Receive new messages continuously.
+            while True:
 
-                    print("CHAT MESSAGE RECEIVED:", data, flush=True)
+                data = await websocket.receive_json()
 
-                    message = data.get("message", "")
+                print("CHAT MESSAGE RECEIVED:", data, flush=True)
 
-                if not isinstance(message, str) or not message.strip() or len(message) > 500:
+                message = data.get("message", "")
+
+                if (
+                    not isinstance(message, str)
+                    or not message.strip()
+                    or len(message) > 500
+                ):
                     await websocket.send_json({
                         "type": "error",
                         "message": "Message must contain 1–500 characters."
@@ -122,7 +129,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                 })
 
     except WebSocketDisconnect:
-        pass
+        print("CHAT USER DISCONNECTED", flush=True)
 
     finally:
         chat_manager.disconnect(match_id, websocket)
