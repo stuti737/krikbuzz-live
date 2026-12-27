@@ -32,7 +32,7 @@ async def moderate_message(message: str) -> bool:
             """
 
             response = await client.aio.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt
             )
 
