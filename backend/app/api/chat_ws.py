@@ -24,9 +24,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
     try:
         # First message must contain the login token.
         auth_data = await websocket.receive_json()
-        print("CHAT AUTH DATA RECEIVED", flush=True)
         token = auth_data.get("token")
-        print("CHAT TOKEN RECEIVED:", bool(token), flush=True)
         last_message_id = auth_data.get("last_message_id", 0)
 
         if not isinstance(last_message_id, int) or last_message_id < 0:
@@ -40,15 +38,8 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                 algorithms=[settings.ALGORITHM]
             )
             user_id = int(payload["sub"])
-            print("CHAT JWT VERIFIED:", user_id, flush=True)
 
-        except (JWTError, ValueError, TypeError, KeyError) as error:
-            print(
-                "CHAT JWT VERIFICATION FAILED:",
-                type(error).__name__,
-                str(error),
-                flush=True
-            )
+        except (JWTError, ValueError, TypeError, KeyError):
             await websocket.close(code=1008)
             return
 
@@ -58,12 +49,10 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
             match = await db.get(Match, match_id)
 
             if not user or not match:
-                print("CHAT USER AND MATCH VERIFIED", flush=True)
                 await websocket.close(code=1008)
                 return
 
             # Register authenticated connection.
-            print("CHAT CONNECTION REGISTERED", flush=True)
             chat_manager.active_connections[match_id].append(websocket)
 
             # Replay previously missed messages.
@@ -87,13 +76,9 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                 })
 
             # Receive new messages continuously.
-            print("CHAT READY TO RECEIVE MESSAGES", flush=True)
             while True:
 
                 data = await websocket.receive_json()
-
-                print("CHAT MESSAGE RECEIVED:", data, flush=True)
-
                 message = data.get("message", "")
 
                 if (
@@ -114,18 +99,12 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                     })
                     continue
 
-                is_allowed = await moderate_message(message)
-
-                print("MODERATION RESULT:", is_allowed, flush=True)
-
-                if not is_allowed:
+                if not await moderate_message(message):
                     await websocket.send_json({
                         "type": "error",
                         "message": "Message blocked by moderation."
                     })
                     continue
-
-                print("MESSAGE APPROVED. SAVING TO DATABASE...", flush=True)
 
                 chat_message = ChatMessage(
                     match_id=match_id,
@@ -147,7 +126,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                 })
 
     except WebSocketDisconnect:
-        print("CHAT USER DISCONNECTED", flush=True)
+        pass
 
     finally:
         chat_manager.disconnect(match_id, websocket)
