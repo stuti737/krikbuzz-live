@@ -1,0 +1,463 @@
+
+/* User navigation */
+.user-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.user-nav button,
+.auth-switch button {
+  background: transparent;
+  border: none;
+  color: #27d69b;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Prediction and leaderboard sections */
+.game-section {
+  margin-top: 24px;
+  padding: 28px;
+  background: #121c2b;
+  border: 1px solid #29364b;
+  border-radius: 16px;
+}
+
+.game-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.game-heading h2 {
+  margin: 8px 0;
+  font-size: 23px;
+}
+
+.game-heading p,
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.game-icon {
+  font-size: 32px;
+}
+
+.auth-panel {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #0d1726;
+  border: 1px solid #29364b;
+  border-radius: 12px;
+}
+
+.auth-panel h3,
+.prediction-panel h3,
+.prediction-history h3 {
+  margin-top: 0;
+}
+
+.auth-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.auth-panel input {
+  width: 100%;
+  padding: 13px;
+  color: #f4f6fb;
+  background: #172438;
+  border: 1px solid #35445b;
+  border-radius: 8px;
+  outline: none;
+}
+
+.auth-panel input:focus {
+  border-color: #27d69b;
+}
+
+.primary-button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #27d69b;
+  color: #07120f;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.feedback {
+  color: #27d69b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.prediction-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+
+.prediction-panel,
+.points-card {
+  padding: 22px;
+  background: #0d1726;
+  border: 1px solid #29364b;
+  border-radius: 12px;
+}
+
+.prediction-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.over-number {
+  color: #27d69b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.prediction-panel h3 {
+  margin: 22px 0;
+  font-size: 17px;
+}
+
+.category-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.category-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 17px 8px;
+  background: #19283c;
+  border: 1px solid #35445b;
+  border-radius: 9px;
+  color: #f4f6fb;
+  cursor: pointer;
+}
+
+.category-button strong {
+  font-size: 19px;
+}
+
+.category-button span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.category-button.selected {
+  border: 2px solid #27d69b;
+  background: #173b35;
+  color: #27d69b;
+}
+
+.category-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.submit-prediction {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.points-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.points-card > strong {
+  color: #27d69b;
+  font-size: 48px;
+}
+
+.prediction-history {
+  margin-top: 30px;
+}
+
+.history-list,
+.leaderboard-list {
+  margin-top: 15px;
+}
+
+.history-row,
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 10px;
+  border-bottom: 1px solid #29364b;
+  font-size: 12px;
+}
+
+.history-row > span {
+  color: #aab5c8;
+}
+
+.history-points {
+  color: #27d69b;
+}
+
+.leaderboard-header {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.leaderboard-row {
+  grid-template-columns: 0.6fr 1.8fr 1fr 0.7fr;
+}
+
+.leaderboard-row > *:last-child {
+  text-align: right;
+}
+
+.my-rank {
+  background: #173b35;
+  border-radius: 7px;
+}
+
+@media (max-width: 700px) {
+  .game-section {
+    padding: 20px;
+  }
+
+  .prediction-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .history-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .leaderboard-row {
+    grid-template-columns: 0.6fr 1.5fr 0.8fr 0.7fr;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .user-nav {
+    gap: 8px;
+    font-size: 11px;
+  }
+}
+
+
+/* Ask the Match */
+
+.ask-match-section {
+  margin-top: 28px;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 22px 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-question,
+.chat-answer {
+  padding: 16px;
+  border-radius: 12px;
+  max-width: 85%;
+}
+
+.chat-question {
+  align-self: flex-end;
+  background: #1c3445;
+}
+
+.chat-answer {
+  align-self: flex-start;
+  background: #172a2a;
+  border: 1px solid #27d69b;
+}
+
+.chat-question strong,
+.chat-answer strong {
+  color: #27d69b;
+  font-size: 13px;
+}
+
+.chat-question p,
+.chat-answer p {
+  margin: 7px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.chat-form {
+  display: flex;
+  gap: 12px;
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #344255;
+  background: #0d1725;
+  color: white;
+  outline: none;
+}
+
+.chat-form input:focus {
+  border-color: #27d69b;
+}
+
+@media (max-width: 600px) {
+  .chat-form {
+    flex-direction: column;
+  }
+
+  .chat-question,
+  .chat-answer {
+    max-width: 100%;
+  }
+}
+
+/* ============================= */
+/* FAN CHAT SECTION */
+/* ============================= */
+
+.chat-section {
+  margin-top: 30px;
+  padding: 24px;
+  background: #101d2d;
+  border: 1px solid #26394c;
+  border-radius: 14px;
+}
+
+.chat-section .game-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.live-status {
+  color: #27d69b;
+  font-size: 13px;
+}
+
+.offline-status {
+  color: #f0a44b;
+  font-size: 13px;
+}
+
+.chat-status {
+  color: #9baabd;
+  font-size: 13px;
+}
+
+.fan-chat-messages {
+  min-height: 150px;
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 0;
+  scrollbar-width: thin;
+}
+
+.fan-chat-message {
+  padding: 12px;
+  background: #1a2c3e;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.fan-chat-message strong {
+  color: #27d69b;
+}
+
+.fan-chat-message p {
+  margin: 6px 0 0;
+  color: white;
+}
+
+.empty-chat {
+  color: #9baabd;
+  text-align: center;
+}
+
+.fan-chat-form {
+  display: flex;
+  gap: 10px;
+}
+
+.fan-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #344255;
+  background: #0d1725;
+  color: white;
+}
+
+.fan-chat-form button {
+  padding: 12px 22px;
+  background: #27d69b;
+  color: #071711;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fan-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 600px) {
+  .fan-chat-form {
+    flex-direction: column;
+  }
+
+  .chat-section {
+    padding: 16px;
+  }
+}
