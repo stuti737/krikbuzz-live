@@ -42,7 +42,13 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
             user_id = int(payload["sub"])
             print("CHAT JWT VERIFIED:", user_id, flush=True)
 
-        except (JWTError, ValueError, TypeError, KeyError):
+        except (JWTError, ValueError, TypeError, KeyError) as error:
+            print(
+                "CHAT JWT VERIFICATION FAILED:",
+                type(error).__name__,
+                str(error),
+                flush=True
+            )
             await websocket.close(code=1008)
             return
 
