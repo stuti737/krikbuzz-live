@@ -26,6 +26,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
         auth_data = await websocket.receive_json()
         print("CHAT AUTH DATA RECEIVED", flush=True)
         token = auth_data.get("token")
+        print("CHAT TOKEN RECEIVED:", bool(token), flush=True)
         last_message_id = auth_data.get("last_message_id", 0)
 
         if not isinstance(last_message_id, int) or last_message_id < 0:
