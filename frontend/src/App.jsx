@@ -152,9 +152,6 @@ socket.onerror = (event) => {
   setChatConnected(false)
 }
 
-      socket.onerror = () => {
-        setChatConnected(false)
-      }
     }
 
     openSocket()
