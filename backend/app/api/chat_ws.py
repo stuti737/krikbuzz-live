@@ -102,12 +102,18 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                     })
                     continue
 
-                if not await moderate_message(message):
+                is_allowed = await moderate_message(message)
+
+                print("MODERATION RESULT:", is_allowed, flush=True)
+
+                if not is_allowed:
                     await websocket.send_json({
                         "type": "error",
                         "message": "Message blocked by moderation."
                     })
                     continue
+
+                print("MESSAGE APPROVED. SAVING TO DATABASE...", flush=True)
 
                 chat_message = ChatMessage(
                     match_id=match_id,
