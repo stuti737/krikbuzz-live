@@ -24,6 +24,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
     try:
         # First message must contain the login token.
         auth_data = await websocket.receive_json()
+        print("CHAT AUTH DATA RECEIVED", flush=True)
         token = auth_data.get("token")
         last_message_id = auth_data.get("last_message_id", 0)
 
@@ -38,6 +39,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                 algorithms=[settings.ALGORITHM]
             )
             user_id = int(payload["sub"])
+            print("CHAT JWT VERIFIED:", user_id, flush=True)
 
         except (JWTError, ValueError, TypeError, KeyError):
             await websocket.close(code=1008)
@@ -49,10 +51,12 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
             match = await db.get(Match, match_id)
 
             if not user or not match:
+                print("CHAT USER AND MATCH VERIFIED", flush=True)
                 await websocket.close(code=1008)
                 return
 
             # Register authenticated connection.
+            print("CHAT CONNECTION REGISTERED", flush=True)
             chat_manager.active_connections[match_id].append(websocket)
 
             # Replay previously missed messages.
@@ -76,6 +80,7 @@ async def chat_websocket(websocket: WebSocket, match_id: int):
                 })
 
             # Receive new messages continuously.
+            print("CHAT READY TO RECEIVE MESSAGES", flush=True)
             while True:
 
                 data = await websocket.receive_json()
